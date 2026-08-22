@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panificadora Brasil | Pães, Bolos e Salgados em Teresina - PI</title>
+    <meta name="description" content="Panificadora Brasil em Teresina - PI. Pães, bolos, salgados, doces e muito mais. Visite nossa loja ou fale conosco pelo WhatsApp.">
+    <meta name="keywords" content="panificadora em Teresina, padaria em Teresina, pães em Teresina, bolos em Teresina, salgados em Teresina, Panificadora Brasil Teresina">
+    
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Bakery",
+        "name": "Panificadora Brasil",
+        "description": "Pães, bolos e sabores que fazem parte do seu dia.",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "R. Gabriel Ferreira, 1511 - Centro (Sul)",
+            "addressLocality": "Teresina",
+            "addressRegion": "PI",
+            "postalCode": "64000-250",
+            "addressCountry": "BR"
+        },
+        "telephone": "+55-86-99815-1180",
+        "priceRange": "R$ 1–20 por pessoa",
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.5",
+            "reviewCount": "481"
+        },
+        "servesCuisine": "Padaria, Panificadora",
+        "url": "https://wa.me/5586998151180"
+    }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --creme: #FDF6E9;
+            --bege: #F5E6C8;
+            --marrom-claro: #C4A77D;
+            --marrom: #8B6914;
+            --marrom-escuro: #5C3D2E;
+            --dourado: #D4A574;
+            --vermelho: #C0392B;
+            --laranja: #E67E22;
+            --branco: #FFFFFF;
+            --texto: #3D2B1F;
+            --texto-claro: #6B5B4F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--texto);
+            background: var(--creme);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(253, 246, 233, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0.75rem 0;
+            box-shadow: 0 2px 20px rgba(92, 61, 46, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo h1 {
+            font-size: 1.4rem;
+            color: var(--marrom-escuro);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            font-size: 0.75rem;
+            color: var(--texto-claro);
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+        }
+
+        .nav-desktop {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-desktop a {
+            text-decoration: none;
+            color: var(--texto);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-desktop a:hover {
+            color: var(--marrom);
+        }
+
+        .nav-desktop a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--dourado);
+            transition: width 0.3s;
+        }
+
+        .nav-desktop a:hover::after {
+            width: 100%;
+        }
+
+        .btn-whatsapp-header {
+            background: #25D366;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp-header:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--marrom-escuro);
+            transition: all 0.3s;
+        }
+
+        .nav-mobile {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: rgba(253, 246, 233, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            flex-direction: column;
+            gap: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .nav-mobile.active {
+            display: flex;
+        }
+
+        .nav-mobile a {
+            text-decoration: none;
+            color: var(--texto);
+            font-weight: 500;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--bege);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 1.5rem 60px;
+            background: linear-gradient(135deg, var(--creme) 0%, var(--bege) 50%, #F0E0C0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-content h2 {
+            font-size: 3.2rem;
+            color: var(--marrom-escuro);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--texto-claro);
+            margin-bottom: 2rem;
+            max-width: 480px;
+        }
+
+        .hero-rating {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stars {
+            color: #F1C40F;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+
+        .rating-text {
+            font-weight: 600;
+            color: var(--marrom-escuro);
+        }
+
+        .price-tag {
+            background: var(--marrom-escuro);
+            color: var(--creme);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--marrom-escuro);
+            color: var(--creme);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--marrom);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(92, 61, 46, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--marrom-escuro);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--marrom-escuro);
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-outline:hover {
+            background: var(--marrom-escuro);
+            color: var(--creme);
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(92, 61, 46, 0.2);
+        }
+
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--dourado);
+            border-radius: 30px;
+            z-index: -1;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 1.5rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--marrom-escuro);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--texto-claro);
+            font-size: 1.1rem;
+        }
+
+        /* Destaques */
+        .destaques {
+            background: var(--branco);
+        }
+
+        .destaques-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .destaque-card {
+            background: var(--creme);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid rgba(196, 167, 125, 0.2);
+        }
+
+        .destaque-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(92, 61, 46, 0.15);
+        }
+
+        .destaque-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .destaque-card-content {
+            padding: 1.5rem;
+        }
+
+        .destaque-card h3 {
+            font-size: 1.3rem;
+            color: var(--marrom-escuro);
+            margin-bottom: 0.5rem;
+        }
+
+        .destaque-card p {
+            color: var(--texto-claro);
+            font-size: 0.95rem;
+        }
+
+        /* Cardápio */
+        .cardapio {
+            background: linear-gradient(180deg, var(--creme) 0%, var(--bege) 100%);
+        }
+
+        .cardapio-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .cardapio-categorias {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .cardapio-categoria {
+            background: var(--branco);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(92, 61, 46, 0.08);
+        }
+
+        .cardapio-categoria h3 {
+            color: var(--marrom);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--bege);
+        }
+
+        .cardapio-categoria ul {
+            list-style: none;
+        }
+
+        .cardapio-categoria li {
+            padding: 0.5rem 0;
+            color: var(--texto);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cardapio-categoria li::before {
+            content: '•';
+            color: var(--dourado);
+            font-weight: bold;
+        }
+
+        /* Sabores Recomendados */
+        .recomendados {
+            background: var(--branco);
+        }
+
+        .recomendados-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .recomendado-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 320px;
+        }
+
+        .recomendado-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .recomendado-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .recomendado-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(92, 61, 46, 0.9));
+            padding: 2rem 1.5rem 1.5rem;
+            color: var(--branco);
+        }
+
+        .recomendado-overlay h4 {
+            font-size: 1.2rem;
+        }
+
+        /* Sobre */
+        .sobre {
+            background: linear-gradient(135deg, var(--marrom-escuro) 0%, #4A3025 100%);
+            color: var(--creme);
+        }
+
+        .sobre-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .sobre h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .sobre p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .sobre-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .sobre-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 15px;
+        }
+
+        .sobre-feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--dourado);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .sobre-feature span {
+            font-weight: 500;
+        }
+
+        /* Avaliações */
+        .avaliacoes {
+            background: var(--creme);
+        }
+
+        .avaliacoes-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .avaliacoes-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--branco);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .avaliacoes-rating .stars {
+            font-size: 1.5rem;
+        }
+
+        .rating-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--marrom-escuro);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .avaliacoes-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .avaliacao-card {
+            background: var(--branco);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            position: relative;
+        }
+
+        .avaliacao-card::before {
+            content: '"';
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--dourado);
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            line-height: 1;
+        }
+
+        .avaliacao-card p {
+            font-style: italic;
+            color: var(--texto);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            padding-top: 1rem;
+        }
+
+        .avaliacao-stars {
+            color: #F1C40F;
+            font-size: 1.1rem;
+        }
+
+        /* Galeria */
+        .galeria {
+            background: var(--branco);
+            padding: 60px 1.5rem;
+        }
+
+        .galeria-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 250px;
+            gap: 1rem;
+        }
+
+        .galeria-item {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .galeria-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .galeria-item:nth-child(4) { grid-column: span 2; }
+        .galeria-item:nth-child(5) { grid-row: span 2; }
+
+        /* Localização */
+        .localizacao {
+            background: linear-gradient(180deg, var(--bege) 0%, var(--creme) 100%);
+        }
+
+        .localizacao-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .localizacao-info h2 {
+            font-size: 2.5rem;
+            color: var(--marrom-escuro);
+            margin-bottom: 1.5rem;
+        }
+
+        .localizacao-info p {
+            color: var(--texto-claro);
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .localizacao-info .label {
+            font-weight: 600;
+            color: var(--marrom-escuro);
+            display: block;
+            margin-top: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .localizacao-info a {
+            color: var(--marrom);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .mapa {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(92, 61, 46, 0.15);
+            height: 400px;
+        }
+
+        .mapa iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Contato */
+        .contato {
+            background: var(--marrom-escuro);
+            color: var(--creme);
+            text-align: center;
+        }
+
+        .contato h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contato p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn-whatsapp-large {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: #25D366;
+            color: white;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp-large:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.4);
+        }
+
+        .telefone {
+            margin-top: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            background: #3D2B1F;
+            color: var(--bege);
+            padding: 60px 1.5rem 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-brand p {
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        .footer-info p {
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 1rem;
+            color: var(--dourado);
+        }
+
+        .footer-links a {
+            display: block;
+            color: var(--bege);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--dourado);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(196, 167, 125, 0.2);
+            text-align: center;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+            z-index: 999;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+            .hero-content p { margin: 0 auto 2rem; }
+            .hero-image { order: -1; }
+            .hero-image img { height: 350px; }
+            .hero-content h2 { font-size: 2.5rem; }
+            .destaques-grid { grid-template-columns: repeat(2, 1fr); }
+            .recomendados-grid { grid-template-columns: repeat(2, 1fr); }
+            .sobre-container { grid-template-columns: 1fr; gap: 2rem; }
+            .localizacao-container { grid-template-columns: 1fr; }
+            .mapa { order: -1; height: 300px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-desktop { display: none; }
+            .menu-toggle { display: flex; }
+            .hero { padding-top: 80px; min-height: auto; padding-bottom: 40px; }
+            .hero-content h2 { font-size: 2rem; }
+            .section-header h2 { font-size: 1.8rem; }
+            .destaques-grid { grid-template-columns: 1fr; }
+            .cardapio-categorias { grid-template-columns: 1fr; }
+            .recomendados-grid { grid-template-columns: 1fr; }
+            .avaliacoes-grid { grid-template-columns: 1fr; }
+            .galeria-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
+            .galeria-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+            .footer-container { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+            .sobre-features { grid-template-columns: 1fr; }
+            section { padding: 60px 1rem; }
+            .whatsapp-float { width: 55px; height: 55px; font-size: 1.5rem; bottom: 20px; right: 20px; }
+        }
+
+        /* Accessibility */
+        :focus-visible {
+            outline: 3px solid var(--dourado);
+            outline-offset: 2px;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>PANIFICADORA BRASIL</h1>
+                <span>Pães, bolos e sabores que fazem parte do seu dia.</span>
+            </div>
+            <nav class="nav-desktop">
+                <a href="#inicio">Início</a>
+                <a href="#cardapio">Cardápio</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#avaliacoes">Avaliações</a>
+                <a href="#localizacao">Localização</a>
+                <a href="#contato">Contato</a>
+                <a href="https://wa.me/5586998151180?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20na%20Panificadora%20Brasil." class="btn-whatsapp-header" target="_blank" rel="noopener">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26 9.87 9.87 0 019.865-9.865 9.87 9.87 0 019.865 9.865 9.87 9.87 0 01-9.865 9.87M18.406 5.184a8.82 8.82 0 00-8.82 8.82 8.82 8.82 0 001.318 4.646l.212.339-1.005 3.681 3.772-.99.345.205a8.83 8.83 0 004.178 1.059 8.82 8.82 0 008.82-8.82 8.82 8.82 0 00-8.82-8.82"/></svg>
+                    PEDIR PELO WHATSAPP
+                </a>
+            </nav>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <nav class="nav-mobile" id="navMobile">
+            <a href="#inicio" onclick="toggleMenu()">Início</a>
+            <a href="#cardapio" onclick="toggleMenu()">Cardápio</a>
+            <a href="#sobre" onclick="toggleMenu()">Sobre</a>
+            <a href="#avaliacoes" onclick="toggleMenu()">Avaliações</a>
+            <a href="#localizacao" onclick="toggleMenu()">Localização</a>
+            <a href="#contato" onclick="toggleMenu()">Contato</a>
+            <a href="https://wa.me/5586998151180?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20na%20Panificadora%20Brasil." style="color: #25D366; font-weight: 700;" target="_blank" rel="noopener">PEDIR PELO WHATSAPP</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+        <div class="hero-container">
+            <div class="hero-content fade-in">
+                <h2>O sabor que faz parte do seu dia</h2>
+                <p>Pães fresquinhos, bolos, salgados e muito mais preparados para você.</p>
+                <div class="hero-rating">
+                    <span class="stars">★★★★★</span>
+                    <span class="rating-text">4,5/5</span>
+                    <span>481 avaliações</span>
+                    <span class="price-tag">R$ 1–20 por pessoa</span>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#cardapio" class="btn-primary">VER CARDÁPIO</a>
+                    <a href="https://wa.me/5586998151180?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20na%20Panificadora%20Brasil." class="btn-outline" target="_blank" rel="noopener">FALE CONOSCO</a>
+                </div>
+            </div>
+            <div class="hero-image fade-in">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&h=600&fit=crop" alt="Pães frescos e produtos de padaria" onerror="this.src='https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=800&h=600&fit=crop'">
+            </div>
+        </div>
+    </section>
+
+    <!-- Destaques -->
+    <section class="destaques" id="destaques">
+        <div class="section-header fade-in">
+            <h2>Nossos destaques</h2>
+            <p>Confira alguns dos sabores que fazem sucesso na Panificadora Brasil.</p>
+        </div>
+        <div class="destaques-grid">
+            <div class="destaque-card fade-in">
+                <img src="https://images.unsplash.com/photo-1559608568-99f2d6065ec9?w=400&h=300&fit=crop" alt="Salgados variados" onerror="this.src='https://images.unsplash.com/photo-1600492515836-4c7f93b60faa?w=400&h=300&fit=crop'">
+                <div class="destaque-card-content">
+                    <h3>Salgados</h3>
+                    <p>Opções saborosas para qualquer hora do dia.</p>
+                </div>
+            </div>
+            <div class="destaque-card fade-in">
+                <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&h=300&fit=crop" alt="Doces e bombas" onerror="this.src='https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=400&h=300&fit=crop'">
+                <div class="destaque-card-content">
+                    <h3>Bombas</h3>
+                    <p>Doces deliciosos para deixar seu dia ainda melhor.</p>
+                </div>
+            </div>
+            <div class="destaque-card fade-in">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop" alt="Bolo de ameixa" onerror="this.src='https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&h=300&fit=crop'">
+                <div class="destaque-card-content">
+                    <h3>Bolo de Ameixa</h3>
+                    <p>Uma das opções de bolo que fazem parte da nossa variedade.</p>
+                </div>
+            </div>
+            <div class="destaque-card fade-in">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=300&fit=crop" alt="Pães frescos" onerror="this.src='https://images.unsplash.com/photo-1585476263060-655037f516e2?w=400&h=300&fit=crop'">
+                <div class="destaque-card-content">
+                    <h3>Pães</h3>
+                    <p>Pães fresquinhos para começar bem o dia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cardápio -->
+    <section class="cardapio" id="cardapio">
+        <div class="section-header fade-in">
+            <h2>Um pouco do nosso cardápio</h2>
+            <p>Conheça a variedade de produtos que oferecemos.</p>
+        </div>
+        <div class="cardapio-container">
+            <div class="cardapio-categorias">
+                <div class="cardapio-categoria fade-in">
+                    <h3>🍞 Pães</h3>
+                    <ul>
+                        <li>Pães variados</li>
+                    </ul>
+                </div>
+                <div class="cardapio-categoria fade-in">
+                    <h3>🥟 Salgados</h3>
+                    <ul>
+                        <li>Esfirras</li>
+                        <li>Pastéis</li>
+                        <li>Enroladinhos</li>
+                        <li>Outros salgados</li>
+                    </ul>
+                </div>
+                <div class="cardapio-categoria fade-in">
+                    <h3>🎂 Bolos</h3>
+                    <ul>
+                        <li>Bolo de ameixa</li>
+                        <li>Bolo de goma</li>
+                        <li>Bolo de sal</li>
+                        <li>Bolo de caroço</li>
+                        <li>Bolo de queijo</li>
+                    </ul>
+                </div>
+                <div class="cardapio-categoria fade-in">
+                    <h3>🍩 Doces</h3>
+                    <ul>
+                        <li>Bombas</li>
+                        <li>Outros doces</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <a href="https://wa.me/5586998151180?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20card%C3%A1pio%20da%20Panificadora%20Brasil." class="btn-primary" target="_blank" rel="noopener">QUERO SABER MAIS</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recomendados -->
+    <section class="recomendados" id="recomendados">
+        <div class="section-header fade-in">
+            <h2>Sabores que nossos clientes recomendam</h2>
+            <p>Os produtos mais elogiados pelos nossos visitantes.</p>
+        </div>
+        <div class="recomendados-grid">
+            <div class="recomendado-card fade-in">
+                <img src="https://images.unsplash.com/photo-1600492515836-4c7f93b60faa?w=400&h=320&fit=crop" alt="Esfirra de carne de sol" onerror="this.src='https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=320&fit=crop'">
+                <div class="recomendado-overlay">
+                    <h4>Esfirra de carne de sol</h4>
+                </div>
+            </div>
+            <div class="recomendado-card fade-in">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=320&fit=crop" alt="Pastel de carne" onerror="this.src='https://images.unsplash.com/photo-1600492515836-4c7f93b60faa?w=400&h=320&fit=crop'">
+                <div class="recomendado-overlay">
+                    <h4>Pastel de carne</h4>
+                </div>
+            </div>
+            <div class="recomendado-card fade-in">
+                <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=400&h=320&fit=crop" alt="Enroladinho de frango" onerror="this.src='https://images.unsplash.com/photo-1600492515836-4c7f93b60faa?w=400&h=320&fit=crop'">
+                <div class="recomendado-overlay">
+                    <h4>Enroladinho de frango</h4>
+                </div>
+            </div>
+            <div class="recomendado-card fade-in">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=320&fit=crop" alt="Pães" onerror="this.src='https://images.unsplash.com/photo-1585476263060-655037f516e2?w=400&h=320&fit=crop'">
+                <div class="recomendado-overlay">
+                    <h4>Pães</h4>
+                </div>
+            </div>
+            <div class="recomendado-card fade-in">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=320&fit=crop" alt="Bolos" onerror="this.src='https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&h=320&fit=crop'">
+                <div class="recomendado-overlay">
+                    <h4>Bolos</h4>
+                </div>
+            </div>
+            <div class="recomendado-card fade-in">
+                <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=400&h=320&fit=crop" alt="Bolo de goma" onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=320&fit=crop'">
+                <div class="recomendado-overlay">
+                    <h4>Bolo de goma</h4>
+                </div>
+            </div>
+            <div class="recomendado-card fade-in">
+                <img src="https://images.unsplash.com/photo-1606890737304-1a6a49774289?w=400&h=320&fit=crop" alt="Bolo de sal" onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=320&fit=crop'">
+                <div class="recomendado-overlay">
+                    <h4>Bolo de sal</h4>
+                </div>
+            </div>
+            <div class="recomendado-card fade-in">
+                <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=400&h=320&fit=crop" alt="Bolo de caroço" onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=320&fit=crop'">
+                <div class="recomendado-overlay">
+                    <h4>Bolo de caroço</h4>
+                </div>
+            </div>
+            <div class="recomendado-card fade-in">
+                <img src="https://images.unsplash.com/photo-1546552356-3fae876a61ca?w=400&h=320&fit=crop" alt="Bolo de queijo" onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=320&fit=crop'">
+                <div class="recomendado-overlay">
+                    <h4>Bolo de queijo</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="sobre" id="sobre">
+        <div class="sobre-container">
+            <div class="sobre-content fade-in">
+                <h2>Tradição e sabor em Teresina</h2>
+                <p>A Panificadora Brasil oferece uma variedade de pães, bolos, salgados e outras opções para quem procura sabor e praticidade no dia a dia.</p>
+                <p>Contamos com uma grande variedade de produtos, qualidade nos pães e bolos, salgados deliciosos e um atendimento dedicado. Oferecemos opção de consumo no local, para viagem e entrega.</p>
+                <div class="sobre-features">
+                    <div class="sobre-feature">
+                        <div class="sobre-feature-icon">🍽️</div>
+                        <span>Refeição no local</span>
+                    </div>
+                    <div class="sobre-feature">
+                        <div class="sobre-feature-icon">🥡</div>
+                        <span>Para viagem</span>
+                    </div>
+                    <div class="sobre-feature">
+                        <div class="sobre-feature-icon">🛵</div>
+                        <span>Entrega</span>
+                    </div>
+                    <div class="sobre-feature">
+                        <div class="sobre-feature-icon">⭐</div>
+                        <span>Aberto até 20:00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="sobre-image fade-in">
+                <img src="https://images.unsplash.com/photo-1556217477-d325251ece38?w=600&h=500&fit=crop" alt="Ambiente da padaria" style="width: 100%; height: 450px; object-fit: cover; border-radius: 20px;" onerror="this.src='https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=600&h=500&fit=crop'">
+            </div>
+        </div>
+    </section>
+
+    <!-- Avaliações -->
+    <section class="avaliacoes" id="avaliacoes">
+        <div class="avaliacoes-header fade-in">
+            <h2>O que nossos clientes dizem</h2>
+            <div class="avaliacoes-rating">
+                <span class="rating-number">4,5</span>
+                <span class="stars">★★★★★</span>
+                <span>481 avaliações</span>
+            </div>
+        </div>
+        <div class="avaliacoes-grid">
+            <div class="avaliacao-card fade-in">
+                <p>Tem uma boa variedade de pães, bolos e guloseimas e um bom atendimento.</p>
+                <div class="avaliacao-stars">★★★★★</div>
+            </div>
+            <div class="avaliacao-card fade-in">
+                <p>Bolo de goma, de sal, de caroço, de queijo... todos bons.</p>
+                <div class="avaliacao-stars">★★★★★</div>
+            </div>
+            <div class="avaliacao-card fade-in">
+                <p>Lugar de comidas boas.</p>
+                <div class="avaliacao-stars">★★★★★</div>
+            </div>
+            <div class="avaliacao-card fade-in">
+                <p>Atendimento muito bom! Pães e bolos de excelente qualidade.</p>
+                <div class="avaliacao-stars">★★★★★</div>
+            </div>
+            <div class="avaliacao-card fade-in">
+                <p>Ambiente simples porém a qualidade dos pães e salgados são da melhor qualidade.</p>
+                <div class="avaliacao-stars">★★★★★</div>
+            </div>
+            <div class="avaliacao-card fade-in">
+                <p>Ótima opção para quem procura pães fresquinhos e salgados deliciosos em Teresina.</p>
+                <div class="avaliacao-stars">★★★★★</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria -->
+    <section class="galeria" id="galeria">
+        <div class="section-header fade-in">
+            <h2>Nossa padaria</h2>
+            <p>Um pouco do nosso dia a dia.</p>
+        </div>
+        <div class="galeria-grid">
+            <div class="galeria-item fade-in">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&h=600&fit=crop" alt="Pães" onerror="this.src='https://images.unsplash.com/photo-1585476263060-655037f516e2?w=600&h=600&fit=crop'">
+            </div>
+            <div class="galeria-item fade-in">
+                <img src="https://images.unsplash.com/photo-1600492515836-4c7f93b60faa?w=300&h=250&fit=crop" alt="Salgados" onerror="this.src='https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=300&h=250&fit=crop'">
+            </div>
+            <div class="galeria-item fade-in">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=300&h=250&fit=crop" alt="Bolos" onerror="this.src='https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=300&h=250&fit=crop'">
+            </div>
+            <div class="galeria-item fade-in">
+                <img src="https://images.unsplash.com/photo-1556217477-d325251ece38?w=600&h=250&fit=crop" alt="Vitrine" onerror="this.src='https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=600&h=250&fit=crop'">
+            </div>
+            <div class="galeria-item fade-in">
+                <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=300&h=500&fit=crop" alt="Doces" onerror="this.src='https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=300&h=500&fit=crop'">
+            </div>
+            <div class="galeria-item fade-in">
+                <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=300&h=250&fit=crop" alt="Produtos" onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=300&h=250&fit=crop'">
+            </div>
+            <div class="galeria-item fade-in">
+                <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=300&h=250&fit=crop" alt="Fachada" onerror="this.src='https://images.unsplash.com/photo-1556217477-d325251ece38?w=300&h=250&fit=crop'">
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização -->
+    <section class="localizacao" id="localizacao">
+        <div class="localizacao-container">
+            <div class="localizacao-info fade-in">
+                <h2>Venha nos visitar</h2>
+                <p>Estamos localizados no Centro (Sul) de Teresina, prontos para atender você com os melhores produtos de padaria.</p>
+                
+                <span class="label">📍 Endereço</span>
+                <p>R. Gabriel Ferreira, 1511 - Centro (Sul), Teresina - PI, 64000-250</p>
+                
+                <span class="label">📞 Telefone / WhatsApp</span>
+                <p><a href="tel:+5586998151180">(86) 99815-1180</a></p>
+                
+                <span class="label">🕐 Horário</span>
+                <p>Aberto até 20:00</p>
+                
+                <div style="margin-top: 2rem;">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Panificadora+Brasil+R.+Gabriel+Ferreira+1511+Teresina+PI" class="btn-primary" target="_blank" rel="noopener" style="margin-top: 1rem;">ABRIR NO GOOGLE MAPS</a>
+                </div>
+            </div>
+            <div class="mapa fade-in">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3974.1234567890123!2d-42.8045!3d-5.0896!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwMDUnMjIuNiJTIDQywrA0OCcxNi4yIlc!5e0!3m2!1spt-BR!2sbr!4v1600000000000!5m2!1spt-BR!2sbr" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Mapa da Panificadora Brasil">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="contato" id="contato">
+        <div class="fade-in">
+            <h2>Fale com a Panificadora Brasil</h2>
+            <p>Tem alguma dúvida, quer saber sobre os produtos ou fazer um pedido? Entre em contato conosco pelo WhatsApp.</p>
+            <a href="https://wa.me/5586998151180?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20na%20Panificadora%20Brasil." class="btn-whatsapp-large" target="_blank" rel="noopener">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26 9.87 9.87 0 019.865-9.865 9.87 9.87 0 019.865 9.865 9.87 9.87 0 01-9.865 9.87M18.406 5.184a8.82 8.82 0 00-8.82 8.82 8.82 8.82 0 001.318 4.646l.212.339-1.005 3.681 3.772-.99.345.205a8.83 8.83 0 004.178 1.059 8.82 8.82 0 008.82-8.82 8.82 8.82 0 00-8.82-8.82"/></svg>
+                CONVERSAR NO WHATSAPP
+            </a>
+            <p class="telefone">(86) 99815-1180</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>PANIFICADORA BRASIL</h3>
+                <p>Pães, bolos, salgados e muito mais.</p>
+                <div class="footer-info">
+                    <p>📍 R. Gabriel Ferreira, 1511 - Centro (Sul), Teresina - PI</p>
+                    <p>📞 <a href="tel:+5586998151180" style="color: var(--bege); text-decoration: none;">(86) 99815-1180</a></p>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Navegação</h4>
+                <a href="#inicio">Início</a>
+                <a href="#cardapio">Cardápio</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#avaliacoes">Avaliações</a>
+                <a href="#localizacao">Localização</a>
+                <a href="#contato">Contato</a>
+            </div>
+            <div class="footer-links">
+                <h4>Contato</h4>
+                <a href="https://wa.me/5586998151180?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20na%20Panificadora%20Brasil." target="_blank" rel="noopener">WhatsApp</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Panificadora+Brasil+R.+Gabriel+Ferreira+1511+Teresina+PI" target="_blank" rel="noopener">Google Maps</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Panificadora Brasil. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/5586998151180?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20na%20Panificadora%20Brasil." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26 9.87 9.87 0 019.865-9.865 9.87 9.87 0 019.865 9.865 9.87 9.87 0 01-9.865 9.87M18.406 5.184a8.82 8.82 0 00-8.82 8.82 8.82 8.82 0 001.318 4.646l.212.339-1.005 3.681 3.772-.99.345.205a8.83 8.83 0 004.178 1.059 8.82 8.82 0 008.82-8.82 8.82 8.82 0 00-8.82-8.82"/></svg>
+    </a>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            const nav = document.getElementById('navMobile');
+            nav.classList.toggle('active');
+        }
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-mobile a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navMobile').classList.remove('active');
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 30px rgba(92, 61, 46, 0.15)';
+            } else {
+                header.style.boxShadow = '0 2px 20px rgba(92, 61, 46, 0.08)';
+            }
+        });
+    </script>
+</body>
+</html>
